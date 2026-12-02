@@ -23,6 +23,7 @@ public class Student {
     public String getName()   { return name; }
     public String getBranch() { return branch; }
     public String getPhone()  { return phone; }
+    public int[] getMarks()   { return marks.clone(); }   // copy, so callers cannot change the marks
 
     public void setName(String name)     { this.name = name; }
     public void setBranch(String branch) { this.branch = branch; }

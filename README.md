@@ -40,6 +40,18 @@ Grades: A (avg >= 75), B (>= 60), C (>= 40), F otherwise.
 
 ---
 
+## 2b. Web version (same core, browser UI)
+
+```bash
+javac *.java && java WebMain        # then open http://localhost:8080
+```
+
+`WebMain` is a second front-end: it serves `web/index.html` and a JSON API
+(`GET/POST /api/students`, `PUT/DELETE /api/students/{roll}`, `GET /api/stats`) using the JDK's
+built-in `HttpServer` - no Spring, no libraries. `Json.java` is a ~150-line JSON parser/escaper.
+The console app and the web app share the same `Student` and `StudentManager` classes.
+See `DEPLOY.md` for GitHub, Render and Railway steps.
+
 ## 3. Files
 
 | File | Lines | Role |
@@ -47,6 +59,9 @@ Grades: A (avg >= 75), B (>= 60), C (>= 40), F otherwise.
 | `Student.java` | ~80 | **Model** - roll no, name, branch, phone, marks[3]; `total()`, `average()`, `grade()`, `toCsv()` / `fromCsv()` |
 | `StudentManager.java` | ~105 | **Logic** - the `ArrayList<Student>` and every operation on it: add / find / update / remove / sort / topper / average / save / load |
 | `Main.java` | ~185 | **Console UI** - menu loop, input helpers that keep asking until the input is valid |
+| `WebMain.java` | ~190 | **Web UI server** - built-in `HttpServer`, JSON API, validation, save after every change |
+| `Json.java` | ~150 | minimal JSON parser + escaper (no libraries) |
+| `web/index.html` | ~230 | the browser page (HTML + CSS + JavaScript in one file) |
 | `StudentManagerTest.java` | ~80 | 24 checks for the model and the manager (no JUnit) |
 | `data/students.txt` | 5 | one student per line: `roll,name,branch,phone,m1,m2,m3` |
 
